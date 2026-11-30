@@ -1,6 +1,6 @@
 FROM condaforge/miniforge3:latest
 LABEL io.github.snakemake.containerized="true"
-LABEL io.github.snakemake.conda_env_hash="09db491b6aad5562a3b5c3199d3c06b71835dccf4be2fb06cf50d594e02a5b60"
+LABEL io.github.snakemake.conda_env_hash="b1d614bb19bfef8ec90f7e2513e124ee1920a48c792f63a9b3d9fb141c8ad4f3"
 
 # Step 2: Retrieve conda environments
 
@@ -41,6 +41,26 @@ ADD https://github.com/snakemake/snakemake-wrappers/raw/v9.18.0/bio/cutadapt/se/
 #     - snakemake-wrapper-utils =0.9.0
 RUN mkdir -p /conda-envs/43340c98ee16cbaa141fbba9b9dd2847
 ADD https://github.com/snakemake/snakemake-wrappers/raw/v9.18.0/bio/multiqc/environment.yaml /conda-envs/43340c98ee16cbaa141fbba9b9dd2847/environment.yaml
+
+# Conda environment:
+#   source: workflow/envs/methods.yaml
+#   prefix: /conda-envs/2564e9cb59600122195e7c187692c4f5
+#   # Methods section of the run (snakemake-methods); git for the commits of
+#   # BAGEL2 and DrugZ
+#   name: methods
+#   channels:
+#     - conda-forge
+#     - nodefaults
+#   dependencies:
+#     - conda-forge::python=3.12
+#     - conda-forge::jinja2=3.1
+#     - conda-forge::pyyaml=6.0
+#     - conda-forge::git=2.47.1
+#     - conda-forge::pip
+#     - pip:
+#         - git+https://github.com/niekwit/snakemake-methods@v0.1.1
+RUN mkdir -p /conda-envs/2564e9cb59600122195e7c187692c4f5
+COPY workflow/envs/methods.yaml /conda-envs/2564e9cb59600122195e7c187692c4f5/environment.yaml
 
 # Conda environment:
 #   source: workflow/envs/stats.yaml
@@ -101,5 +121,6 @@ COPY workflow/envs/stats.yaml /conda-envs/34ba55272752c8e04b955ce7fcd8594a/envir
 RUN conda env create --prefix /conda-envs/24b8923f8e4abe077ffe95b01bfc1652 --file /conda-envs/24b8923f8e4abe077ffe95b01bfc1652/environment.yaml && \
     conda env create --prefix /conda-envs/24864fe2fb080d68e0e41c2f30a1cb32 --file /conda-envs/24864fe2fb080d68e0e41c2f30a1cb32/environment.yaml && \
     conda env create --prefix /conda-envs/43340c98ee16cbaa141fbba9b9dd2847 --file /conda-envs/43340c98ee16cbaa141fbba9b9dd2847/environment.yaml && \
+    conda env create --prefix /conda-envs/2564e9cb59600122195e7c187692c4f5 --file /conda-envs/2564e9cb59600122195e7c187692c4f5/environment.yaml && \
     conda env create --prefix /conda-envs/34ba55272752c8e04b955ce7fcd8594a --file /conda-envs/34ba55272752c8e04b955ce7fcd8594a/environment.yaml && \
     conda clean --all -y
